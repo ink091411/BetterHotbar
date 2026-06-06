@@ -1,0 +1,29 @@
+{
+    "key.categories.betterhotbar": "BetterHotbar",
+    "key.betterhotbar.scroll_modifier": "滚轮修饰键",
+    "key.betterhotbar.column_modifier": "列模式修饰键",
+
+    "betterhotbar.section.general": "通用",
+    "betterhotbar.section.overlay": "叠加层",
+
+    "betterhotbar.general.invertScroll": "反转滚轮方向",
+    "betterhotbar.general.invertScroll.tooltip": "启用后，向上滚动将物品向下移动，反之亦然。",
+    "betterhotbar.general.enableRowMode": "启用整行移位",
+    "betterhotbar.general.enableRowMode.tooltip": "启用后，按住修饰键并滚动滚轮可循环移动整行物品。",
+    "betterhotbar.general.enableColumnMode": "启用单列移位",
+    "betterhotbar.general.enableColumnMode.tooltip": "启用后，按住修饰键和列模式键并滚动滚轮可仅移动当前选中列的物品。",
+    "betterhotbar.general.disableInContainer": "容器界面中禁用",
+    "betterhotbar.general.disableInContainer.tooltip": "启用后，打开容器界面（箱子、工作台等）时模组不生效。",
+
+    "betterhotbar.overlay.displayMode": "显示方式",
+    "betterhotbar.overlay.displayMode.tooltip": "叠加层的显示方式。HOLD = 按住修饰键时显示。TOGGLE = 按下修饰键切换显示/隐藏。",
+
+    "betterhotbar.overlay.showOverlay": "显示叠加层",
+    "betterhotbar.overlay.showOverlay.tooltip": "启用后，按住修饰键时在原版快捷栏上方显示背包预览行。",
+    "betterhotbar.overlay.opacityRow1": "最近行透明度",
+    "betterhotbar.overlay.opacityRow1.tooltip": "最近预览行（标签 1）的透明度。范围：0–100。",
+    "betterhotbar.overlay.opacityRow2": "中间行透明度",
+    "betterhotbar.overlay.opacityRow2.tooltip": "中间预览行（标签 2）的透明度。范围：0–100。",
+    "betterhotbar.overlay.opacityRow3": "最远行透明度",
+    "betterhotbar.overlay.opacityRow3.tooltip": "最远预览行（标签 3）的透明度。范围：0–100。"
+}

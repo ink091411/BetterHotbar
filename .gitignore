@@ -1,0 +1,14 @@
+# Gradle 缓存和构建文件
+.gradle/
+
+# IDEA 用户配置
+.idea/
+
+# VS Code 用户配置
+.vscode/
+
+# 构建产物
+build/
+
+# 运行时目录
+run/

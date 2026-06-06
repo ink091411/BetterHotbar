@@ -1,0 +1,29 @@
+{
+    "key.categories.betterhotbar": "BetterHotbar",
+    "key.betterhotbar.scroll_modifier": "Scroll Modifier Key",
+    "key.betterhotbar.column_modifier": "Column Modifier Key",
+
+    "betterhotbar.section.general": "General",
+    "betterhotbar.section.overlay": "Overlay",
+
+    "betterhotbar.general.invertScroll": "Invert Scroll",
+    "betterhotbar.general.invertScroll.tooltip": "If true, scrolling up moves items down and vice versa.",
+    "betterhotbar.general.enableRowMode": "Enable Row Mode",
+    "betterhotbar.general.enableRowMode.tooltip": "If true, Alt + scroll shifts entire rows.",
+    "betterhotbar.general.enableColumnMode": "Enable Column Mode",
+    "betterhotbar.general.enableColumnMode.tooltip": "If true, Alt + Ctrl + scroll shifts items in the selected column only.",
+    "betterhotbar.general.disableInContainer": "Disable in Container",
+    "betterhotbar.general.disableInContainer.tooltip": "If true, the mod does nothing when a container UI (chest, etc.) is open.",
+
+    "betterhotbar.overlay.displayMode": "Display Mode",
+    "betterhotbar.overlay.displayMode.tooltip": "How the overlay is shown. HOLD = show while key is held. TOGGLE = press key to toggle on/off.",
+
+    "betterhotbar.overlay.showOverlay": "Show Overlay",
+    "betterhotbar.overlay.showOverlay.tooltip": "If true, shows backpack preview rows above the hotbar.",
+    "betterhotbar.overlay.opacityRow1": "Nearest Row Opacity",
+    "betterhotbar.overlay.opacityRow1.tooltip": "Opacity for the nearest preview row (label 1). Range: 0–100.",
+    "betterhotbar.overlay.opacityRow2": "Middle Row Opacity",
+    "betterhotbar.overlay.opacityRow2.tooltip": "Opacity for the middle preview row (label 2). Range: 0–100.",
+    "betterhotbar.overlay.opacityRow3": "Farthest Row Opacity",
+    "betterhotbar.overlay.opacityRow3.tooltip": "Opacity for the farthest preview row (label 3). Range: 0–100."
+}

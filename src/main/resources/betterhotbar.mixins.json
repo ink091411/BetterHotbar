@@ -1,0 +1,11 @@
+{
+    "required": true,
+    "package": "com.github.ink091411.betterhotbar.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "refmap": "betterhotbar.refmap.json",
+    "mixins": [],
+    "client": [
+        "HotbarKeyMixin"
+    ],
+    "server": []
+}
