@@ -12,14 +12,14 @@ import org.lwjgl.glfw.GLFW;
 public class KeyBindings {
 
     public static final KeyMapping SCROLL_MODIFIER = new KeyMapping(
-            "key.betterhotbar.scroll_modifier",   // translation key → en_us.json
-            GLFW.GLFW_KEY_LEFT_ALT,               // default key: Left Alt
-            "key.categories.betterhotbar"          // category in Controls menu
+            "key.betterhotbar.scroll_modifier",
+            GLFW.GLFW_KEY_LEFT_ALT,
+            "key.categories.betterhotbar"
     );
 
     public static final KeyMapping COLUMN_MODIFIER = new KeyMapping(
             "key.betterhotbar.column_modifier",
-            GLFW.GLFW_KEY_LEFT_CONTROL,           // default key: Left Ctrl
+            GLFW.GLFW_KEY_LEFT_CONTROL,
             "key.categories.betterhotbar"
     );
 

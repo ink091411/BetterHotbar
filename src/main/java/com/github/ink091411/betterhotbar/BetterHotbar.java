@@ -15,10 +15,8 @@ public class BetterHotbar {
     public static final String MOD_ID = "betterhotbar";
 
     public BetterHotbar(IEventBus modEventBus, ModContainer modContainer) {
-        // Register client-side config (writes to config/betterhotbar-client.toml)
         modContainer.registerConfig(ModConfig.Type.CLIENT, ClientConfig.CLIENT_SPEC);
 
-        // Register built-in config screen so the "Config" button is clickable in the Mods menu
         modContainer.registerExtensionPoint(IConfigScreenFactory.class,
                 (container, parentScreen) -> new ConfigurationScreen(container, parentScreen,
                         ConfigurationScreen.ConfigurationSectionScreen::new));

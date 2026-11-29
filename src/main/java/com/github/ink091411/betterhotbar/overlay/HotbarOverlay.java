@@ -18,14 +18,6 @@ import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import org.lwjgl.glfw.GLFW;
 
-/**
- * Renders three backpack preview rows above the vanilla hotbar
- * when the scroll modifier key is held.
- *
- * Uses vanilla hotbar sprite textures at a uniform 80% opacity.
- * Number labels (1, 2, 3) on the left side of each row.
- * Press 1/2/3 while holding the modifier key to swap that row with the hotbar.
- */
 @EventBusSubscriber(modid = BetterHotbar.MOD_ID, value = Dist.CLIENT)
 public class HotbarOverlay {
 
@@ -42,26 +34,17 @@ public class HotbarOverlay {
     private static final int HUD_CLEARANCE = 14;
     private static final float OVERLAY_OPACITY = 0.80f;
 
-    /** Current fade alpha: 0 = hidden, 1 = fully visible */
     private static float currentAlpha = 0f;
     private static long fadeStartTime = 0;
 
-    /** In TOGGLE mode: whether the overlay is currently toggled on */
     private static boolean overlayToggled = false;
 
-    /**
-     * Whether the mod is currently active (overlay visible, scrolling enabled).
-     * In HOLD mode: true while modifier key is held.
-     * In TOGGLE mode: toggled on/off by pressing the modifier key.
-     */
     public static boolean isActive() {
         if (ClientConfig.DISPLAY_MODE.get() == ClientConfig.DisplayMode.TOGGLE) {
             return overlayToggled;
         }
         return KeyBindings.SCROLL_MODIFIER.isDown();
     }
-
-    // === Key input: number keys to swap rows ===
 
     @SubscribeEvent
     public static void onKeyPress(InputEvent.Key event) {
@@ -71,7 +54,6 @@ public class HotbarOverlay {
         if (mc.player == null) return;
         if (ClientConfig.DISABLE_IN_CONTAINER.get() && mc.screen != null) return;
 
-        // Toggle overlay on/off when modifier key is pressed in TOGGLE mode
         if (ClientConfig.DISPLAY_MODE.get() == ClientConfig.DisplayMode.TOGGLE
                 && event.getKey() == KeyBindings.SCROLL_MODIFIER.getKey().getValue()) {
             overlayToggled = !overlayToggled;
@@ -79,32 +61,27 @@ public class HotbarOverlay {
             return;
         }
 
-        // Require modifier to be active (held in HOLD mode, or overlay toggled on in TOGGLE mode)
         if (!isActive()) return;
 
-        // Keys 1-3: swap backpack row with hotbar
         if (event.getKey() >= GLFW.GLFW_KEY_1 && event.getKey() <= GLFW.GLFW_KEY_3) {
             int backpackRow = switch (event.getKey()) {
-                case GLFW.GLFW_KEY_1 -> 3; // nearest row  → label 1
-                case GLFW.GLFW_KEY_2 -> 2; // middle row   → label 2
-                case GLFW.GLFW_KEY_3 -> 1; // farthest row → label 3
+                case GLFW.GLFW_KEY_1 -> 3;
+                case GLFW.GLFW_KEY_2 -> 2;
+                case GLFW.GLFW_KEY_3 -> 1;
                 default -> -1;
             };
 
             if (KeyBindings.COLUMN_MODIFIER.isDown()) {
-                // Column mode: swap only the single item in the highlighted column
                 swapSingleSlot(mc.player, backpackRow, mc.player.getInventory().selected);
             } else {
-                // Row mode: swap the entire row
                 swapRowWithHotbar(mc.player, backpackRow);
             }
         }
     }
 
-    /** Swaps all 9 items between the given backpack row and the hotbar (row 0). */
     private static void swapRowWithHotbar(Player player, int backpackRow) {
         Inventory inv = player.getInventory();
-        int start = backpackRow * 9; // 9, 18, or 27
+        int start = backpackRow * 9;
         for (int col = 0; col < 9; col++) {
             ItemStack hotbarStack = inv.getItem(col);
             ItemStack backpackStack = inv.getItem(start + col);
@@ -113,7 +90,6 @@ public class HotbarOverlay {
         }
     }
 
-    /** Swaps a single item between the given backpack row + column and the hotbar slot. */
     private static void swapSingleSlot(Player player, int backpackRow, int column) {
         Inventory inv = player.getInventory();
         int backpackSlot = backpackRow * 9 + column;
@@ -122,8 +98,6 @@ public class HotbarOverlay {
         inv.setItem(column, backpackStack);
         inv.setItem(backpackSlot, hotbarStack);
     }
-
-    // === HUD rendering ===
 
     @SubscribeEvent
     public static void onRenderHotbarPost(RenderGuiLayerEvent.Post event) {
@@ -163,12 +137,10 @@ public class HotbarOverlay {
         Font font = mc.font;
 
         for (int rowIdx = 1; rowIdx <= 3; rowIdx++) {
-            // Row 3 (label 1) is nearest to hotbar, Row 1 (label 3) is farthest
             int rowFromBottom = 4 - rowIdx;
             int rowY = hotbarTop - HUD_CLEARANCE
                     - rowFromBottom * (HOTBAR_HEIGHT + ROW_GAP);
 
-            // Per-row opacity from config
             float rowOpacity = switch (rowIdx) {
                 case 1 -> ClientConfig.OVERLAY_OPACITY_ROW3.get() / 100f;
                 case 2 -> ClientConfig.OVERLAY_OPACITY_ROW2.get() / 100f;
@@ -177,22 +149,18 @@ public class HotbarOverlay {
             };
             float alpha = currentAlpha * rowOpacity;
 
-            // Vanilla hotbar sprite as background
             RenderSystem.enableBlend();
             RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
             graphics.blitSprite(HOTBAR_SPRITE, startX, rowY, HOTBAR_WIDTH, HOTBAR_HEIGHT);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             RenderSystem.disableBlend();
 
-            // Number label on the left side of each row
-            // Row 3 → "1", Row 2 → "2", Row 1 → "3"
             String label = String.valueOf(4 - rowIdx);
             int labelColor = ((int) (alpha * 200) << 24) | 0xFFFFFF;
             int labelX = startX - font.width(label) - 4;
             int labelY = rowY + (HOTBAR_HEIGHT - font.lineHeight) / 2;
             graphics.drawString(font, label, labelX, labelY, labelColor, false);
 
-            // Items in each slot
             for (int col = 0; col < 9; col++) {
                 int slotIndex = rowIdx * 9 + col;
                 int slotX = startX + col * 20;
@@ -200,7 +168,6 @@ public class HotbarOverlay {
                 int itemY = rowY + 3;
 
                 if (highlightColumn && col == selectedCol) {
-                    // Use vanilla selection sprite as border frame, matching row opacity
                     RenderSystem.enableBlend();
                     RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
                     graphics.blitSprite(HOTBAR_SELECTION_SPRITE,
@@ -224,7 +191,6 @@ public class HotbarOverlay {
             }
         }
 
-        // "0" label next to the vanilla hotbar
         float alpha = currentAlpha * OVERLAY_OPACITY;
         int label0Color = ((int) (alpha * 200) << 24) | 0xFFFFFF;
         int label0X = startX - font.width("0") - 4;

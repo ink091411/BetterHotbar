@@ -9,13 +9,11 @@ public class ClientConfig {
         TOGGLE
     }
 
-    // === General ===
     public static ModConfigSpec.BooleanValue INVERT_SCROLL;
     public static ModConfigSpec.BooleanValue ENABLE_ROW_MODE;
     public static ModConfigSpec.BooleanValue ENABLE_COLUMN_MODE;
     public static ModConfigSpec.BooleanValue DISABLE_IN_CONTAINER;
 
-    // === Overlay ===
     public static ModConfigSpec.EnumValue<DisplayMode> DISPLAY_MODE;
     public static ModConfigSpec.BooleanValue SHOW_OVERLAY;
     public static ModConfigSpec.IntValue OVERLAY_OPACITY_ROW1;

@@ -1,14 +1,15 @@
-# Gradle 缓存和构建文件
-.gradle/
+# Gradle 项目缓存
+/.gradle/
 
-# IDEA 用户配置
-.idea/
+# 开发环境本地配置
+/.idea/
+/.vscode/
 
-# VS Code 用户配置
-.vscode/
-
-# 构建产物
-build/
+# Gradle 构建产物
+/build/
 
 # 运行时目录
-run/
+/run/
+
+# 测试源代码
+/src/test/
